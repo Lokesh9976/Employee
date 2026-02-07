@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Employee Create</title>
+<style>
+  :root {
+    --primary: #10b981;
+    --primary-dark: #059669;
+    --bg: #f8fafc; 
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --dark: #1e293b;
+    --light-text: #64748b;
+    --section-bg: #f1f5f9;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    line-height: 1.5;
+  }
+
+  /* Main Container */
+  .main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* Header */
+  .page-header {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-title h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 5px;
+  }
+
+  .page-title span {
+    color: var(--light-text);
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+  }
+
+  .btn-outline {
+    background: var(--white);
+    color: var(--dark);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover {
+    background: var(--bg);
+  }
+
+  /* Main Tabs */
+  .main-tabs {
+    display: flex;
+    background: var(--white);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  .main-tab {
+    flex: 1;
+    padding: 15px 20px;
+    background: none;
+    border: none;
+    border-right: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--light-text);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .main-tab:last-child {
+    border-right: none;
+  }
+
+  .main-tab:hover {
+    background: var(--bg);
+    color: var(--dark);
+  }
+
+  .main-tab.active {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+  }
+
+  /* Form Container */
+  .form-container {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 0;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    min-height: 600px;
+  }
+
+  /* Form Sections */
+  .form-section {
+    padding: 25px;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  .form-section:last-child {
+    border-bottom: none;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 0;
+  }
+
+  /* Form Grid */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 30px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+  }
+
+  .form-label.required::after {
+    content: "*";
+    color: var(--danger);
+    margin-left: 4px;
+  }
+
+  .form-control {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 14px;
+    background: var(--white);
+    transition: border-color 0.2s;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+  }
+
+  select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+  }
+
+  /* Checkboxes and Radios */
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 5px;
+  }
+
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--dark);
+    cursor: pointer;
+  }
+
+  /* Tables */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 13px;
+  }
+
+  .data-table th {
+    background: var(--bg);
+    color: var(--dark);
+    font-weight: 600;
+    padding: 12px 15px;
+    text-align: left;
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .data-table td {
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    color: var(--dark);
+  }
+
+  .data-table tbody tr:hover {
+    background: var(--bg);
+  }
+
+  /* Earnings Table */
+  .earnings-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+
+  .earnings-table th {
+    background: #f0fdf4; /* Light green background */
+    color: var(--dark);
+    font-weight: 600;
+    padding: 10px 12px;
+    border: 1px solid #d1fae5;
+    font-size: 12px;
+  }
+
+  .earnings-table td {
+    padding: 10px 12px;
+    border: 1px solid #d1fae5;
+    color: var(--dark);
+  }
+
+  /* No Data State */
+  .no-data {
+    text-align: center;
+    padding: 40px;
+    color: var(--light-text);
+    font-size: 14px;
+  }
+
+  /* Footer */
+  .page-footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    color: var(--light-text);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Tab Content */
+  .tab-content {
+    display: none;
+  }
+
+  .tab-content.active {
+    display: block;
+  }
+
+  /* Three Column Layout */
+  .form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  /* Action Row */
+  .action-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Status Badges */
+  .status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .status-active {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  /* Responsive */
+  @media (max-width: 1200px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .form-grid-3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .main-container {
+      padding: 10px;
+    }
+    
+    .form-grid-3 {
+      grid-template-columns: 1fr;
+    }
+    
+    .main-tabs {
+      flex-wrap: wrap;
+    }
+    
+    .main-tab {
+      flex: 1 0 50%;
+      border-bottom: 1px solid var(--border);
+    }
+  }
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="main-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-top">
+      <div class="page-title">
+        <h1>Employee Create</h1>
+        <span>HREmployee > Create</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" onclick="saveEmployee()">
+          <i class="fas fa-save"></i> Save
+        </button>
+        <button class="btn btn-outline" onclick="goBack()">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Tabs -->
+  <div class="main-tabs">
+    <button class="main-tab active" data-tab="info" onclick="switchMainTab('info')">Info</button>
+    <button class="main-tab" data-tab="work" onclick="switchMainTab('work')">Work Details</button>
+    <button class="main-tab" data-tab="earnings" onclick="switchMainTab('earnings')">Earnings</button>
+    <button class="main-tab" data-tab="leave" onclick="switchMainTab('leave')">Leave</button>
+    <button class="main-tab" data-tab="expiry" onclick="switchMainTab('expiry')">Expiry Info</button>
+    <button class="main-tab" data-tab="dependent" onclick="switchMainTab('dependent')">Dependent</button>
+    <button class="main-tab" data-tab="history" onclick="switchMainTab('history')">Employee History</button>
+    <button class="main-tab" data-tab="log" onclick="switchMainTab('log')">Log</button>
+  </div>
+
+  <!-- Form Container -->
+  <div class="form-container">
+    
+    <!-- INFO TAB -->
+    <div id="info-tab" class="tab-content active">
+      <!-- Personal Info -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Personal Info</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label required">Code</label>
+            <input type="text" class="form-control" value="EMP-0005">
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Name</label>
+            <input type="text" class="form-control" placeholder="Enter full name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <select class="form-control">
+              <option>Mr.</option>
+              <option>Ms.</option>
+              <option>Mrs.</option>
+              <option>Dr.</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nick Name</label>
+            <input type="text" class="form-control" placeholder="Nick name">
+          </div>
+          <div class="form-group">
+            <label class="form-label required">ID Type</label>
+            <select class="form-control">
+              <option>Singaporean</option>
+              <option>PR</option>
+              <option>Work Permit</option>
+              <option>S Pass</option>
+              <option>Employment Pass</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">NRIC or FIN</label>
+            <input type="text" class="form-control" placeholder="e.g., S1234567A">
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Date of Birth</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="radio" name="gender" value="Male" checked> Male
+              </label>
+              <label class="checkbox-label">
+                <input type="radio" name="gender" value="Female"> Female
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Nationality</label>
+            <input type="text" class="form-control" value="SINGAPOREAN">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Marital Status</label>
+            <select class="form-control">
+              <option>Single</option>
+              <option>Married</option>
+              <option>Divorced</option>
+              <option>Widowed</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Contact Details</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Mobile No</label>
+            <input type="tel" class="form-control" placeholder="+65 1234 5678">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="employee@company.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone No</label>
+            <input type="tel" class="form-control" placeholder="Office phone">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Education</label>
+            <select class="form-control">
+              <option value="">Select Education</option>
+              <option>Primary</option>
+              <option>Secondary</option>
+              <option>Diploma</option>
+              <option>Degree</option>
+              <option>Masters</option>
+              <option>PhD</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Qualification</label>
+            <input type="text" class="form-control" placeholder="Professional qualifications">
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Religion</label>
+            <select class="form-control">
+              <option value="">Select Religion</option>
+              <option>Buddhism</option>
+              <option>Christianity</option>
+              <option>Hinduism</option>
+              <option>Islam</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Race</label>
+            <select class="form-control">
+              <option value="">Select Race</option>
+              <option>Chinese</option>
+              <option>Malay</option>
+              <option>Indian</option>
+              <option>Eurasian</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Retirement Date</label>
+            <input type="date" class="form-control">
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Address -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Contact Address</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Block/House</label>
+            <input type="text" class="form-control" placeholder="Block number">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Floor/Unit</label>
+            <input type="text" class="form-control" placeholder="Unit number">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Street Name</label>
+            <input type="text" class="form-control" placeholder="Street name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Building Name</label>
+            <input type="text" class="form-control" placeholder="Building name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <input type="text" class="form-control" placeholder="City">
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Country</label>
+            <input type="text" class="form-control" value="Singapore">
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Postal Code</label>
+            <input type="text" class="form-control" placeholder="Postal code">
+          </div>
+        </div>
+      </div>
+
+      <!-- Overseas Address -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Overseas Address</h3>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          <textarea class="form-control" rows="3" placeholder="Overseas address"></textarea>
+        </div>
+      </div>
+
+      <!-- Emergency Contact -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Emergency Contact</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Contact Person</label>
+            <input type="text" class="form-control" placeholder="Emergency contact name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Relationship</label>
+            <select class="form-control">
+              <option value="">Select Relationship</option>
+              <option>Spouse</option>
+              <option>Parent</option>
+              <option>Sibling</option>
+              <option>Child</option>
+              <option>Friend</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Address</label>
+            <input type="text" class="form-control" placeholder="Emergency contact address">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone No</label>
+            <input type="tel" class="form-control" placeholder="Emergency phone">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mobile No</label>
+            <input type="tel" class="form-control" placeholder="Emergency mobile">
+          </div>
+        </div>
+      </div>
+
+      <!-- Previous Employment -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Previous Employment</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Ex Employer</label>
+            <input type="text" class="form-control" placeholder="Previous employer">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ex Employer Address</label>
+            <input type="text" class="form-control" placeholder="Previous employer address">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Notes</label>
+            <textarea class="form-control" rows="2" placeholder="Additional notes"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORK DETAILS TAB -->
+    <div id="work-tab" class="tab-content">
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Work Details</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label required">Department</label>
+            <select class="form-control">
+              <option value="">Select Department</option>
+              <option>IT Department</option>
+              <option>HR Department</option>
+              <option>Finance</option>
+              <option>Sales</option>
+              <option>Operations</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Working Type</label>
+            <select class="form-control">
+              <option>Full Time</option>
+              <option>Part Time</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Employee Type</label>
+            <select class="form-control">
+              <option value="">Select Type</option>
+              <option>Permanent</option>
+              <option>Contract</option>
+              <option>Temporary</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Working Days</label>
+            <select class="form-control">
+              <option>5 DaysPerweek</option>
+              <option>6 DaysPerweek</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Working hours</label>
+            <input type="number" class="form-control" value="8.00" step="0.5">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Designation</label>
+            <select class="form-control">
+              <option value="">Select Designation</option>
+              <option>Manager</option>
+              <option>Senior Developer</option>
+              <option>Developer</option>
+              <option>Accountant</option>
+              <option>HR Executive</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Joining Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">1st Reporting Officer</label>
+            <select class="form-control">
+              <option value="">Choose ReportTo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Break Hours</label>
+            <input type="number" class="form-control" value="0.00" step="0.5">
+          </div>
+          <div class="form-group">
+            <label class="form-label">2nd Reporting Officer</label>
+            <select class="form-control">
+              <option value="">Choose ReportTo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Occupation Group</label>
+            <select class="form-control">
+              <option value="">Select Occupation Group</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Location</label>
+            <select class="form-control">
+              <option value="">Select Location</option>
+              <option>Main Office</option>
+              <option>Branch Office</option>
+              <option>Remote</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Occupation</label>
+            <select class="form-control">
+              <option value="">Select Occupation</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">CSN Number</label>
+            <input type="text" class="form-control" value="202405870KPTE01">
+          </div>
+        </div>
+
+        <div class="checkbox-group" style="margin-top: 20px;">
+          <label class="checkbox-label">
+            <input type="checkbox" checked> Is Active
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox"> Is Off Days Work Allowed
+          </label>
+        </div>
+
+        <div class="form-group" style="margin-top: 20px;">
+          <label class="form-label">Job Description</label>
+          <textarea class="form-control" rows="3" placeholder="Job description"></textarea>
+        </div>
+      </div>
+
+      <!-- Termination/Resignation -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Termination / Resignation</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Resignation Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Working Day</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Reason</label>
+            <select class="form-control">
+              <option value="">Select Reason</option>
+              <option>Resigned</option>
+              <option>Terminated</option>
+              <option>Retired</option>
+              <option>Others</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EARNINGS TAB -->
+    <div id="earnings-tab" class="tab-content">
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Payment Details</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Pay Frequency</label>
+            <select class="form-control">
+              <option>Monthly</option>
+              <option>Weekly</option>
+              <option>Bi-weekly</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Payment Mode</label>
+            <select class="form-control">
+              <option>Bank</option>
+              <option>Cash</option>
+              <option>Cheque</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bank</label>
+            <select class="form-control">
+              <option>Others</option>
+              <option>DBS</option>
+              <option>OCBC</option>
+              <option>UOB</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bank Name</label>
+            <input type="text" class="form-control" placeholder="Bank name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bank Code</label>
+            <input type="text" class="form-control" placeholder="Bank code">
+          </div>
+          <div class="form-group">
+            <label class="form-label">A/c No</label>
+            <input type="text" class="form-control" placeholder="Account number">
+          </div>
+          <div class="form-group">
+            <label class="form-label">A/c Name</label>
+            <input type="text" class="form-control" placeholder="Account name">
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Transaction Type</label>
+            <select class="form-control">
+              <option>Direct Debit</option>
+              <option>Manual</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Chart Of Account</label>
+            <input type="text" class="form-control" placeholder="Chart of account">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pay Effective Date</label>
+            <input type="date" class="form-control">
+          </div>
+        </div>
+      </div>
+
+      <!-- Employee Salary & Recurring Pay -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Employee Salary & Recurring Pay</h3>
+        </div>
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label class="form-label required">Earnings</label>
+            <select class="form-control">
+              <option value="">Select Earnings</option>
+              <option>Basic Salary</option>
+              <option>Allowance</option>
+              <option>Bonus</option>
+              <option>Commission</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Amount</label>
+            <input type="number" class="form-control" placeholder="0.00" step="0.01">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Remarks</label>
+            <input type="text" class="form-control" placeholder="Remarks">
+          </div>
+        </div>
+        <div class="action-row" style="justify-content: flex-start;">
+          <button class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add
+          </button>
+        </div>
+
+        <table class="earnings-table">
+          <thead>
+            <tr>
+              <th>Earnings</th>
+              <th>Effective From</th>
+              <th>Notify Date</th>
+              <th>End Date</th>
+              <th>Amount</th>
+              <th>Remarks</th>
+              <th>Options</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="7" class="no-data">No data available in table</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Additional Settings -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Additional Settings</h3>
+        </div>
+        <div class="checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox"> Disable SDL
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox"> OT
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox"> OT Allowed
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox"> Employee Rate History
+          </label>
+        </div>
+
+        <div class="form-group" style="margin-top: 20px;">
+          <label class="form-label required">Effective Date</label>
+          <input type="date" class="form-control">
+        </div>
+
+        <div class="form-grid" style="margin-top: 20px;">
+          <div class="form-group">
+            <label class="form-label">Daily Rate</label>
+            <input type="number" class="form-control" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hourly Rate</label>
+            <input type="number" class="form-control" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sunday/Off Day Rate</label>
+            <input type="number" class="form-control" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Public Holiday Rate</label>
+            <input type="number" class="form-control" placeholder="0.00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Weekday Rate</label>
+            <input type="number" class="form-control" placeholder="0.00">
+          </div>
+        </div>
+      </div>
+
+      <!-- CPF/FUND -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3>CPF/FUND</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox"> Enable CPF/FUND
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="form-label">CPF/FUND Type</label>
+            <select class="form-control">
+              <option>Singaporean/PR</option>
+              <option>Foreigner</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">CPF Start Date</label>
+            <input type="date" class="form-control">
+          </div>
+        </div>
+
+        <table class="data-table" style="margin-top: 20px;">
+          <thead>
+            <tr>
+              <th>Fund Type</th>
+              <th>Amount</th>
+              <th>Options</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Select Fund Type</td>
+              <td>0</td>
+              <td><i class="fas fa-ellipsis-h"></i></td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size: 12px; color: var(--light-text); margin-top: 10px;">
+          <i>Note: 0 means based on gross salary</i>
+        </p>
+      </div>
+    </div>
+
+    <!-- LEAVE TAB -->
+    <div id="leave-tab" class="tab-content">
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Leave Management</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label required">Leave Name</label>
+            <select class="form-control">
+              <option value="">Select Leave Type</option>
+              <option>Annual Leave</option>
+              <option>Medical Leave</option>
+              <option>Maternity Leave</option>
+              <option>Paternity Leave</option>
+              <option>Unpaid Leave</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Period</label>
+            <select class="form-control">
+              <option>2026</option>
+              <option>2025</option>
+              <option>2024</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Total Leave</label>
+            <input type="number" class="form-control" value="0.00" step="0.5">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pro-Rated Leave</label>
+            <input type="number" class="form-control" value="0.00" step="0.5">
+          </div>
+        </div>
+        <div class="action-row" style="justify-content: flex-start;">
+          <button class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add
+          </button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Yearly Entitlement</th>
+              <th>Allowed</th>
+              <th>Adjust</th>
+              <th>Carry Forwarded</th>
+              <th>Total</th>
+              <th>Period</th>
+              <th>Taken (BF)</th>
+              <th>Taken</th>
+              <th>Balance</th>
+              <th>Options</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="11" class="no-data">No leave records available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- EXPIRY INFO TAB -->
+    <div id="expiry-tab" class="tab-content">
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Passport Information</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Passport No</label>
+            <input type="text" class="form-control" placeholder="Passport number">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Issue Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Expiry Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">FWL Type</label>
+            <select class="form-control">
+              <option value="">Select FWL Type</option>
+              <option>Work Permit</option>
+              <option>S Pass</option>
+              <option>Employment Pass</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">FWL</label>
+            <input type="text" class="form-control" placeholder="FWL number">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Others Pass & Certificate Expiry</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Type</label>
+            <select class="form-control">
+              <option value="">Select Type</option>
+              <option>License</option>
+              <option>Certificate</option>
+              <option>Permit</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Number</label>
+            <input type="text" class="form-control" placeholder="Document number">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Application Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Issue Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Expiry Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cancellation Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Remarks</label>
+            <input type="text" class="form-control" placeholder="Remarks">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Attachment</label>
+            <input type="file" class="form-control">
+          </div>
+        </div>
+        <div class="action-row" style="justify-content: flex-start;">
+          <button class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add
+          </button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Number</th>
+              <th>Application Date</th>
+              <th>Issue Date</th>
+              <th>Expiry Date</th>
+              <th>Cancellation Date</th>
+              <th>Remarks</th>
+              <th>Attachment</th>
+              <th>Options</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Select</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td>-</td>
+              <td><i class="fas fa-times" style="color: var(--danger); cursor: pointer;"></i></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- DEPENDENT TAB -->
+    <div id="dependent-tab" class="tab-content">
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Dependent Information</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label required">Dep Name</label>
+            <input type="text" class="form-control" placeholder="Dependent name">
+          </div>
+          <div class="form-group">
+            <label class="form-label required">NRIC or FIN</label>
+            <input type="text" class="form-control" placeholder="NRIC/FIN">
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Date of Birth</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <select class="form-control">
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">Relationship</label>
+            <select class="form-control">
+              <option value="">Select Relationship</option>
+              <option>Spouse</option>
+              <option>Child</option>
+              <option>Parent</option>
+              <option>Sibling</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Application Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Issue Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Expiry Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Pass No</label>
+            <input type="text" class="form-control" placeholder="Passport number">
+          </div>
+          <div class="form-group">
+            <label class="form-label">MI Activation Date</label>
+            <input type="date" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ID Type</label>
+            <select class="form-control">
+              <option value="">Select ID Type</option>
+              <option>Passport</option>
+              <option>Birth Certificate</option>
+              <option>NRIC</option>
+            </select>
+          </div>
+        </div>
+        <div class="action-row" style="justify-content: flex-start;">
+          <button class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add
+          </button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dependent Name</th>
+              <th>NRIC / ID No</th>
+              <th>DOB</th>
+              <th>Gender</th>
+              <th>Relationship</th>
+              <th>ID Type</th>
+              <th>Application Date</th>
+              <th>Issue Date</th>
+              <th>Expiry Date</th>
+              <th>Passport No</th>
+              <th>MI Activation Date</th>
+              <th>Leave Start Year</th>
+              <th>Options</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="13" class="no-data">No dependent records available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- EMPLOYEE HISTORY TAB -->
+    <div id="history-tab" class="tab-content">
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Employee History</h3>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Department</th>
+              <th>Designation</th>
+              <th>Employee Type</th>
+              <th>Joining Date</th>
+              <th>Effective Date</th>
+              <th>Old Pay</th>
+              <th>Inc.Amount</th>
+              <th>Inc.Percentage</th>
+              <th>New Pay</th>
+              <th>Remarks</th>
+              <th>Cessation Date</th>
+              <th>Options</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="12" class="no-data">No history records available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- LOG TAB -->
+    <div id="log-tab" class="tab-content">
+      <div class="form-section">
+        <div class="section-header">
+          <h3>Activity Log</h3>
+        </div>
+        <div style="text-align: right; margin-bottom: 20px;">
+          <button class="btn btn-primary">
+            <i class="fas fa-redo"></i> Load More
+          </button>
+        </div>
+        <div class="no-data">
+          <i class="fas fa-history" style="font-size: 48px; color: #cbd5e1; margin-bottom: 16px;"></i>
+          <p>No logs yet.</p>
+        </div>
+      </div>
+    </div>
+
+  </div> <!-- End form-container -->
+
+  <!-- Footer -->
+  <div class="page-footer">
+    Copyright © 2026 Adaptive Cloud Systems Pte Ltd. All rights reserved.
+  </div>
+</div>
+
+<script>
+  // Switch between main tabs
+  function switchMainTab(tabName) {
+    // Remove active class from all tabs
+    document.querySelectorAll('.main-tab').forEach(tab => {
+      tab.classList.remove('active');
+    });
+    
+    // Hide all tab contents
+    document.querySelectorAll('.tab-content').forEach(content => {
+      content.classList.remove('active');
+    });
+    
+    // Add active class to clicked tab
+    const activeTab = document.querySelector(`[data-tab="${tabName}"]`);
+    if (activeTab) {
+      activeTab.classList.add('active');
+    }
+    
+    // Show corresponding tab content
+    const tabContent = document.getElementById(tabName + '-tab');
+    if (tabContent) {
+      tabContent.classList.add('active');
+    }
+  }
+
+  // Save employee function
+  function saveEmployee() {
+    // Collect form data (in a real app, you would collect all form data)
+    const employeeCode = document.querySelector('#info-tab input[type="text"]').value;
+    const employeeName = document.querySelectorAll('#info-tab input[type="text"]')[1].value;
+    
+    // Show success message
+    alert(`Employee "${employeeName}" (${employeeCode}) saved successfully!`);
+    
+    // In a real application, you would send data to server here
+    console.log('Employee data saved');
+  }
+
+  // Go back function
+  function goBack() {
+    if (confirm('Are you sure you want to go back? Unsaved changes will be lost.')) {
+      // In a real application, you would navigate to previous page
+      console.log('Navigating back...');
+      alert('Navigating to employee list...');
+    }
+  }
+
+  // Initialize date inputs with today's date
+  document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    const dateInputs = document.querySelectorAll('input[type="date"]:not([value])');
+    dateInputs.forEach(input => {
+      if (!input.value) {
+        input.value = today;
+      }
+    });
+  });
+</script>
+</body>
+</html>
